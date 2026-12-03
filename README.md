@@ -41,6 +41,16 @@ npm run dev
 
 Then open the URL Vite prints (usually http://localhost:5173).
 
+### Project inside iCloud Drive (macOS)
+
+If the project lives in an iCloud-synced folder such as Desktop or Documents, iCloud can offload files in `node_modules`, and tests and the dev server then hang while they wait for downloads. iCloud skips anything whose name ends in `.nosync`, so keep the packages there and link to them:
+
+```bash
+mv node_modules node_modules.nosync && ln -s node_modules.nosync node_modules
+```
+
+`vite.config.ts` sets `resolve.preserveSymlinks: true` so Vite works through the link. `npm ci` replaces the link with a real folder, so run the command above again after using it.
+
 ## Scripts
 
 | Command              | What it does                              |
